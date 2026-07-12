@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Login - TRIXEL{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-box">
+        <h2><i class="fas fa-book-open" style="color: #667eea;"></i> TRIXEL</h2>
+        <p style="text-align: center; color: #64748b; margin-bottom: 2rem;">Masuk ke akun Anda</p>
+        
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" required placeholder="Masukkan username">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required placeholder="Masukkan password">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Masuk Sebagai</label>
+                <div class="custom-radio selected">
+                    <input type="radio" name="role" value="buyer" id="buyer" checked>
+                    <label for="buyer" style="cursor: pointer; flex: 1;">
+                        <i class="fas fa-shopping-bag"></i> Pembeli
+                    </label>
+                </div>
+                <div class="custom-radio">
+                    <input type="radio" name="role" value="seller" id="seller">
+                    <label for="seller" style="cursor: pointer; flex: 1;">
+                        <i class="fas fa-store"></i> Penjual
+                    </label>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                <i class="fas fa-sign-in-alt"></i> Masuk
+            </button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 1.5rem; color: #64748b;">
+            Belum punya akun? <a href="{{ url_for('register') }}" style="color: #667eea; text-decoration: none; font-weight: 600;">Daftar sekarang</a>
+        </p>
+        
+        
+        </div>
+    </div>
+</div>
+{% endblock %}

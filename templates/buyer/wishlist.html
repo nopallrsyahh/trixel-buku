@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Wishlist Saya - TRIXEL{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <h1 style="margin-bottom: 1.5rem;">❤️ Wishlist Saya</h1>
+    {% if books %}
+    <div class="books-grid">
+        {% for book in books %}
+        <div class="card card-book hover-lift">
+            <img src="{{ book.image }}" alt="{{ book.title }}">
+            <h3>{{ book.title }}</h3>
+            <p class="author" style="color: var(--gray); font-size: 0.9rem;">{{ book.author }}</p>
+            <p class="price">{{ "Rp {:,}".format(book.price).replace(',', '.') }}</p>
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                <form action="{{ url_for('add_to_cart', book_id=book.id) }}" method="POST" style="flex: 1;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Pindahkan ke Keranjang</button>
+                </form>
+                <a href="{{ url_for('remove_from_wishlist', book_id=book.id) }}" class="btn btn-danger" style="padding: 0.75rem 1rem;"><i class="fas fa-times"></i></a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-heart" style="font-size: 4rem; color: #cbd5e1; margin-bottom: 1rem;"></i>
+        <h3>Wishlist Kosong</h3>
+        <p>Simpan buku yang ingin Anda beli nanti.</p>
+        <a href="{{ url_for('catalog') }}" class="btn btn-primary" style="margin-top: 1rem;">Cari Buku</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

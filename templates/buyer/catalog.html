@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Katalog Buku - TRIXEL{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <h1 style="margin-bottom: 1.5rem;">📖 Katalog Buku</h1>
+    
+    <form method="GET" class="filters">
+        <div class="filter-group">
+            <label class="form-label">Kategori</label>
+            <select name="category" class="form-control">
+                <option value="">Semua Kategori</option>
+                {% for cat in categories %}
+                <option value="{{ cat }}" {% if request.args.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-group">
+            <label class="form-label">Harga Min</label>
+            <input type="number" name="min_price" class="form-control" value="{{ request.args.get('min_price', 0) }}">
+        </div>
+        <div class="filter-group">
+            <label class="form-label">Harga Maks</label>
+            <input type="number" name="max_price" class="form-control" value="{{ request.args.get('max_price', 1000000) }}">
+        </div>
+        <div class="filter-group">
+            <label class="form-label">Kondisi</label>
+            <select name="condition" class="form-control">
+                <option value="">Semua</option>
+                <option value="Baru" {% if request.args.get('condition') == 'Baru' %}selected{% endif %}>Baru</option>
+                <option value="Bekas" {% if request.args.get('condition') == 'Bekas' %}selected{% endif %}>Bekas</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label class="form-label">Urutkan</label>
+            <select name="sort" class="form-control">
+                <option value="title" {% if request.args.get('sort') == 'title' %}selected{% endif %}>Judul A-Z</option>
+                <option value="price_asc" {% if request.args.get('sort') == 'price_asc' %}selected{% endif %}>Harga Terendah</option>
+                <option value="price_desc" {% if request.args.get('sort') == 'price_desc' %}selected{% endif %}>Harga Tertinggi</option>
+                <option value="rating" {% if request.args.get('sort') == 'rating' %}selected{% endif %}>Rating Tertinggi</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self: flex-end;">
+            <i class="fas fa-filter"></i> Terapkan
+        </button>
+    </form>
+
+    {% if books %}
+    <div class="books-grid">
+        {% for book in books %}
+        <div class="card card-book hover-lift animate-fade-in">
+            <a href="{{ url_for('book_detail', book_id=book.id) }}">
+                <img src="{{ book.image }}" alt="{{ book.title }}">
+            </a>
+            <h3>{{ book.title }}</h3>
+            <p class="author" style="color: var(--gray); font-size: 0.9rem;">{{ book.author }}</p>
+            <div class="rating">
+                {% for i in range(book.rating|round(0)|int) %}<i class="fas fa-star"></i>{% endfor %}
+                <span style="color: var(--gray); font-size: 0.8rem;">({{ book.rating }})</span>
+            </div>
+            <p class="price">{{ "Rp {:,}".format(book.price).replace(',', '.') }}</p>
+            <span class="badge {% if book.condition == 'Baru' %}badge-success{% else %}badge-warning{% endif %}">{{ book.condition }}</span>
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                <form action="{{ url_for('add_to_cart', book_id=book.id) }}" method="POST" style="flex: 1;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.9rem;"><i class="fas fa-cart-plus"></i></button>
+                </form>
+                <a href="{{ url_for('add_to_wishlist', book_id=book.id) }}" class="btn btn-outline" style="padding: 0.75rem 1rem;"><i class="far fa-heart"></i></a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+        <h3>Tidak ada buku yang ditemukan</h3>
+        <p>Coba ubah filter pencarian Anda.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

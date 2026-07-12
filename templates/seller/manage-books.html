@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Kelola Buku - TRIXEL{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>📚 Manajemen Buku</h1>
+        <a href="{{ url_for('add_book') }}" class="btn btn-primary"><i class="fas fa-plus"></i> Tambah Buku Baru</a>
+    </div>
+    
+    <div class="table-container">
+        <table>
+            <thead><tr><th>ID</th><th>Cover</th><th>Judul</th><th>Penulis</th><th>Harga</th><th>Stok</th><th>Kategori</th><th>Aksi</th></tr></thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.id }}</td>
+                    <td><img src="{{ book.image }}" style="width: 40px; height: 55px; object-fit: cover; border-radius: 6px;"></td>
+                    <td style="font-weight: 600;">{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ "Rp {:,}".format(book.price).replace(',', '.') }}</td>
+                    <td><span class="badge {% if book.stock > 10 %}badge-success{% elif book.stock > 0 %}badge-warning{% else %}badge-danger{% endif %}">{{ book.stock }}</span></td>
+                    <td>{{ book.category }}</td>
+                    <td>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <a href="{{ url_for('edit_book', book_id=book.id) }}" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;"><i class="fas fa-edit"></i></a>
+                            <a href="{{ url_for('delete_book', book_id=book.id) }}" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="return confirm('Yakin ingin menghapus buku ini?')"><i class="fas fa-trash"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

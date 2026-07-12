@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Manajemen Stok - TRIXEL{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <h1 style="margin-bottom: 2rem;">📊 Manajemen Stok & Log</h1>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+        <div class="table-container">
+            <h3 style="padding: 1.5rem; margin: 0; border-bottom: 1px solid #e2e8f0;">📈 Stok Saat Ini</h3>
+            <table>
+                <tr><th>Buku</th><th>Sisa Stok</th><th>Status</th></tr>
+                {% for book in books %}
+                <tr><td>{{ book.title }}</td><td>{{ book.stock }}</td><td><span class="badge {% if book.stock > 20 %}badge-success{% elif book.stock > 5 %}badge-warning{% else %}badge-danger{% endif %}">{% if book.stock > 20 %}Aman{% elif book.stock > 5 %}Menipis{% else %}Kritis{% endif %}</span></td></tr>
+                {% endfor %}
+            </table>
+        </div>
+        <div class="table-container">
+            <h3 style="padding: 1.5rem; margin: 0; border-bottom: 1px solid #e2e8f0;">🔄 Riwayat Masuk/Keluar</h3>
+            {% if logs %}
+            <table>
+                <tr><th>Tanggal</th><th>Buku</th><th>Tipe</th><th>Jumlah</th></tr>
+                {% for log in logs[:10] %}
+                <tr><td>{{ log.date }}</td><td>{{ log.book_title }}</td><td><span class="badge {% if log.type == 'in' %}badge-success{% else %}badge-danger{% endif %}">{{ 'Masuk' if log.type == 'in' else 'Keluar' }}</span></td><td>{{ log.quantity }}</td></tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p style="padding: 2rem; text-align: center; color: var(--gray);">Belum ada riwayat.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Checkout - TRIXEL{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <h1 style="margin-bottom: 1.5rem;">💳 Checkout</h1>
+    
+    {% if show_qris %}
+    <div class="qris-container animate-scale-in">
+        <h2 style="margin-bottom: 1rem;">✅ Pesanan Berhasil Dibuat!</h2>
+        <p style="color: var(--gray); margin-bottom: 2rem;">Silakan scan QRIS di bawah ini atau transfer manual.</p>
+        <div class="qris-code">
+            <i class="fas fa-qrcode" style="font-size: 5rem;"></i>
+        </div>
+        <p style="
+                font-weight:bold;
+                font-size:1.8rem;
+                margin:1.5rem 0;
+                background:var(--gradient-1);
+                background-clip:text;
+                -webkit-background-clip:text;
+                color:transparent;
+                -webkit-text-fill-color:transparent;
+                ">
+        
+        <div style="background: #f1f5f9; padding: 1.5rem; border-radius: 16px; margin: 1.5rem 0; text-align: left;">
+            <p><strong>ID Pesanan:</strong> #{{ order.id }}</p>
+            <p><strong>Status:</strong> Menunggu Pembayaran</p>
+            <p><strong>Kurir:</strong> {{ order.courier }} - {{ order.service }}</p>
+            <p><strong>Ongkir:</strong> {{ "Rp {:,}".format(shipping_cost).replace(',', '.') }}</p>
+        </div>
+        
+        <a href="{{ url_for('buyer_dashboard') }}"
+   class="btn btn-success"
+   style="width:100%;display:block;text-align:center;font-size:1.1rem;">
+    <i class="fas fa-check-circle"></i>
+    Konfirmasi & Kembali ke Dashboard
+        </a>
+            <i class="fas fa-check-circle"></i> Konfirmasi & Kembali ke Dashboard
+        </button>
+        <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--gray);">*Klik untuk melanjutkan.</p>
+    </div>
+    {% else %}
+    <form method="POST" class="card" style="max-width: 800px; margin: 0 auto;">
+        <h3 style="margin-bottom: 1.5rem;">📦 Alamat Pengiriman</h3>
+        <div class="form-group"><textarea name="address" class="form-control" rows="4" placeholder="Masukkan alamat lengkap, RT/RW, Kecamatan, Kota, Kode Pos..." required></textarea></div>
+        
+        <h3 style="margin: 2rem 0 1.5rem;">🚚 Pilih Kurir & Layanan</h3>
+        {% for courier, services in shipping_rates.items() %}
+        <div class="custom-radio">
+            <input type="radio" name="courier" value="{{ courier }}" id="courier-{{ courier }}" required {% if loop.first %}checked{% endif %}>
+            <label for="courier-{{ courier }}" style="flex: 1; cursor: pointer;">
+                <strong>{{ courier }}</strong>
+                <div style="margin-top: 0.5rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;"><input type="radio" name="service" value="regular" checked> Reguler ({{ "Rp {:,}".format(services.regular).replace(',', '.') }})</label>
+                    <label style="display: flex; align-items: center; gap: 0.5rem;"><input type="radio" name="service" value="express"> Express ({{ "Rp {:,}".format(services.express).replace(',', '.') }})</label>
+                </div>
+            </label>
+        </div>
+        {% endfor %}
+        
+        <h3 style="margin: 2rem 0 1.5rem;">🛒 Ringkasan</h3>
+        {% for item in cart_items %}
+        <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0;">
+            <span>{{ item.book.title }} x{{ item.quantity }}</span>
+            <span>{{ "Rp {:,}".format(item.subtotal).replace(',', '.') }}</span>
+        </div>
+        {% endfor %}
+        
+        <div style="display: flex; justify-content: space-between; padding: 1rem 0; font-weight: bold; font-size: 1.2rem;">
+            <span>Total Pembayaran</span>
+            <span>{{ "Rp {:,}".format(total).replace(',', '.') }} + Ongkir</span>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; margin-top: 1rem;"><i class="fas fa-lock"></i> Bayar Sekarang</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

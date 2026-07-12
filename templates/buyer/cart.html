@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Keranjang Belanja - TRIXEL{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <h1 style="margin-bottom: 1.5rem;">🛒 Keranjang Belanja</h1>
+    
+    {% if cart_items %}
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+        {% for item in cart_items %}
+        <div class="cart-item">
+            <img src="{{ item.book.image }}" alt="{{ item.book.title }}">
+            <div class="cart-item-details">
+                <h3>{{ item.book.title }}</h3>
+                <p style="color: var(--gray);">{{ item.book.author }}</p>
+                <p style="font-weight: bold; color: var(--primary); margin-top: 0.5rem;">{{ "Rp {:,}".format(item.book.price).replace(',', '.') }}</p>
+            </div>
+            <div class="cart-item-actions">
+                <p class="subtotal" style="font-size: 1.2rem; font-weight: bold;">{{ "Rp {:,}".format(item.subtotal).replace(',', '.') }}</p>
+                <a href="{{ url_for('remove_from_cart', book_id=item.book.id) }}" class="btn btn-danger" style="font-size: 0.85rem;">
+                    <i class="fas fa-trash"></i> Hapus
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="card" style="margin-top: 2rem; max-width: 500px; margin-left: auto;">
+        <h3 style="margin-bottom: 1rem;">Ringkasan Belanja</h3>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>Subtotal</span><span class="cart-total">{{ "Rp {:,}".format(total).replace(',', '.') }}</span></div>
+        <hr style="margin: 1rem 0; border-color: #e2e8f0;">
+        <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold;"><span>Total</span><span class="cart-total">{{ "Rp {:,}".format(total).replace(',', '.') }}</span></div>
+        <a href="{{ url_for('checkout') }}" class="btn btn-success" style="width: 100%; margin-top: 1.5rem; font-size: 1.1rem;"><i class="fas fa-credit-card"></i> Lanjut ke Checkout</a>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-shopping-cart" style="font-size: 4rem; color: #cbd5e1; margin-bottom: 1rem;"></i>
+        <h3>Keranjang Anda Kosong</h3>
+        <p style="margin-bottom: 1.5rem;">Mulai belanja buku favorit Anda!</p>
+        <a href="{{ url_for('catalog') }}" class="btn btn-primary">Jelajahi Katalog</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

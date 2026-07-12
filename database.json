@@ -1,0 +1,213 @@
+{
+  "users": [
+    {
+      "username": "1",
+      "password": "1",
+      "role": "buyer"
+    },
+    {
+      "username": "2",
+      "password": "1",
+      "role": "buyer"
+    }
+  ],
+  "books": [
+    {
+      "id": 1,
+      "title": "Laskar Pelangi",
+      "author": "Andrea Hirata",
+      "category": "Fiksi",
+      "condition": "Baru",
+      "price": 85000,
+      "weight": 350,
+      "stock": 15,
+      "isbn": "9789792234534",
+      "synopsis": "Kisah inspiratif 10 anak dari keluarga miskin di Belitung yang berjuang untuk mendapatkan pendidikan.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/81YQw1VqVBL.jpg",
+      "preview": [
+        "https://placehold.co/150x200/indigo/white?text=Hal+1",
+        "https://placehold.co/150x200/indigo/white?text=Hal+2"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "category": "Pengembangan Diri",
+      "condition": "Baru",
+      "price": 89000,
+      "weight": 320,
+      "stock": 25,
+      "isbn": "9780735211292",
+      "synopsis": "Perubahan kecil yang memberikan hasil luar biasa. Membangun kebiasaan baik dan menghilangkan kebiasaan buruk.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/81wgcld4wxL.jpg",
+      "preview": [
+        "https://placehold.co/150x200/emerald/white?text=Ch1",
+        "https://placehold.co/150x200/emerald/white?text=Ch2"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Filosofi Kopi",
+      "author": "Dee Lestari",
+      "category": "Fiksi",
+      "condition": "Baru",
+      "price": 65000,
+      "weight": 280,
+      "stock": 12,
+      "isbn": "9789792291667",
+      "synopsis": "Kisah persahabatan Ben dan Jai yang diuji oleh cinta dan kopi.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/71QKQ9mwV7L.jpg",
+      "preview": [
+        "https://placehold.co/150x200/amber/white?text=Hal+1"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "The Psychology of Money",
+      "author": "Morgan Housel",
+      "category": "Bisnis",
+      "condition": "Baru",
+      "price": 95000,
+      "weight": 340,
+      "stock": 20,
+      "isbn": "9780857197689",
+      "synopsis": "Pelajaran abadi tentang kekayaan, keserakahan, dan kebahagiaan dari sudut pandang psikologi.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/81Dky+tD+pL.jpg",
+      "preview": [
+        "https://placehold.co/150x200/blue/white?text=Bab+1"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Ayat-Ayat Cinta",
+      "author": "Habiburrahman El Shirazy",
+      "category": "Religi",
+      "condition": "Baru",
+      "price": 98000,
+      "weight": 420,
+      "stock": 18,
+      "isbn": "9789792234534",
+      "synopsis": "Kisah cinta Fahri yang penuh ujian dan keimanan di negeri orang.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/71vK8R5XJQL.jpg",
+      "preview": [
+        "https://placehold.co/150x200/teal/white?text=Hal+1"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Naruto Vol. 1",
+      "author": "Masashi Kishimoto",
+      "category": "Komik",
+      "condition": "Bekas",
+      "price": 45000,
+      "weight": 220,
+      "stock": 8,
+      "isbn": "9781421500706",
+      "synopsis": "Ninja muda yang bercita-cita menjadi Hokage.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/91gY7YqT5lL.jpg",
+      "preview": [
+        "https://placehold.co/150x200/orange/white?text=Ch1"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Rich Dad Poor Dad",
+      "author": "Robert T. Kiyosaki",
+      "category": "Bisnis",
+      "condition": "Baru",
+      "price": 78000,
+      "weight": 300,
+      "stock": 22,
+      "isbn": "9781612680194",
+      "synopsis": "Apa yang diajarkan orang kaya kepada anak-anak mereka tentang uang.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/81bsw6fnUiL.jpg",
+      "preview": [
+        "https://placehold.co/150x200/red/white?text=Bab+1"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Algoritma dan Pemrograman",
+      "author": "Rinaldi Munir",
+      "category": "Kuliah",
+      "condition": "Baru",
+      "price": 125000,
+      "weight": 480,
+      "stock": 30,
+      "isbn": "9789797564223",
+      "synopsis": "Dasar logika pemrograman dan struktur data untuk mahasiswa.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/71QKQ9mwV7L.jpg",
+      "preview": [
+        "https://placehold.co/150x200/purple/white?text=Bab+1"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Hafalan Shalat Delisa",
+      "author": "Tere Liye",
+      "category": "Religi",
+      "condition": "Baru",
+      "price": 72000,
+      "weight": 310,
+      "stock": 14,
+      "isbn": "9786029966923",
+      "synopsis": "Kisah mengharukan tentang keimanan dan ketabahan Delisa.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/81YQw1VqVBL.jpg",
+      "preview": [
+        "https://placehold.co/150x200/green/white?text=Hal+1"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman",
+      "category": "Psikologi",
+      "condition": "Baru",
+      "price": 145000,
+      "weight": 520,
+      "stock": 16,
+      "isbn": "9780374533557",
+      "synopsis": "Dua sistem yang mengendalikan cara kita berpikir dan mengambil keputusan.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/71QKQ9mwV7L.jpg",
+      "preview": [
+        "https://placehold.co/150x200/indigo/white?text=Part+1"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Bumi",
+      "author": "Tere Liye",
+      "category": "Fiksi",
+      "condition": "Baru",
+      "price": 88000,
+      "weight": 360,
+      "stock": 20,
+      "isbn": "9786029966916",
+      "synopsis": "Petualangan seru Raib, Seli, dan Alya di dunia paralel.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/81wgcld4wxL.jpg",
+      "preview": [
+        "https://placehold.co/150x200/cyan/white?text=Bab+1"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "category": "Kuliah",
+      "condition": "Baru",
+      "price": 165000,
+      "weight": 550,
+      "stock": 12,
+      "isbn": "9780132350884",
+      "synopsis": "Panduan menulis kode yang bersih dan profesional untuk programmer.",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/71QKQ9mwV7L.jpg",
+      "preview": [
+        "https://placehold.co/150x200/slate/white?text=Ch1"
+      ]
+    }
+  ],
+  "cart": {},
+  "orders": [],
+  "transactions": []
+}

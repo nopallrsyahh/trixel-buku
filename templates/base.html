@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TRIXEL - Marketplace Buku{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    {% if session.user %}
+    <nav class="navbar">
+        <a href="{{ url_for('buyer_dashboard' if session.role == 'buyer' else 'seller_dashboard') }}" class="navbar-brand">
+            <i class="fas fa-book-open"></i>
+            TRIXEL
+        </a>
+        <ul class="navbar-nav">
+            {% if session.role == 'buyer' %}
+            <li><a href="{{ url_for('buyer_dashboard') }}"><i class="fas fa-home"></i> Beranda</a></li>
+            <li><a href="{{ url_for('catalog') }}"><i class="fas fa-search"></i> Katalog</a></li>
+            <li><a href="{{ url_for('cart') }}"><i class="fas fa-shopping-cart"></i> Keranjang</a></li>
+            <li><a href="{{ url_for('wishlist') }}"><i class="fas fa-heart"></i> Wishlist</a></li>
+            {% else %}
+            <li><a href="{{ url_for('seller_dashboard') }}"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="{{ url_for('manage_books') }}"><i class="fas fa-book"></i> Kelola Buku</a></li>
+            <li><a href="{{ url_for('seller_orders') }}"><i class="fas fa-shopping-bag"></i> Pesanan</a></li>
+            <li><a href="{{ url_for('stock_management') }}"><i class="fas fa-warehouse"></i> Stok</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            <li><span style="color: white; padding: 0.5rem;"><i class="fas fa-user"></i> {{ session.name }}</span></li>
+        </ul>
+    </nav>
+    {% endif %}
+    
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="toast-container">
+                    {% for category, message in messages %}
+                        <div class="toast {{ 'success' if category == 'success' else 'error' }}">
+                            <span>{{ message }}</span>
+                            <button onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;">&times;</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

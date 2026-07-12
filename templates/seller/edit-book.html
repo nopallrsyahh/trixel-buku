@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Edit Buku - TRIXEL{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <a href="{{ url_for('manage_books') }}" class="btn btn-outline" style="margin-bottom: 1.5rem;"><i class="fas fa-arrow-left"></i> Kembali</a>
+    <h1 style="margin-bottom: 2rem;">✏️ Edit Buku: {{ book.title }}</h1>
+    <form method="POST" class="card" style="max-width: 800px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group"><label class="form-label">Judul</label><input type="text" name="title" class="form-control" value="{{ book.title }}" required></div>
+            <div class="form-group"><label class="form-label">Penulis</label><input type="text" name="author" class="form-control" value="{{ book.author }}" required></div>
+            <div class="form-group"><label class="form-label">Penerbit</label><input type="text" name="publisher" class="form-control" value="{{ book.publisher }}" required></div>
+            <div class="form-group"><label class="form-label">ISBN</label><input type="text" name="isbn" class="form-control" value="{{ book.isbn }}" required></div>
+            <div class="form-group"><label class="form-label">Harga</label><input type="number" name="price" class="form-control" value="{{ book.price }}" required></div>
+            <div class="form-group"><label class="form-label">Stok</label><input type="number" name="stock" class="form-control" value="{{ book.stock }}" required></div>
+            <div class="form-group">
+                <label class="form-label">Kategori</label>
+                <select name="category" class="form-control" required>
+                    <option value="Komputer" {% if book.category == 'Komputer' %}selected{% endif %}>Komputer</option>
+                    <option value="Matematika" {% if book.category == 'Matematika' %}selected{% endif %}>Matematika</option>
+                    <option value="Sains" {% if book.category == 'Sains' %}selected{% endif %}>Sains</option>
+                    <option value="Manajemen" {% if book.category == 'Manajemen' %}selected{% endif %}>Manajemen</option>
+                    <option value="Desain" {% if book.category == 'Desain' %}selected{% endif %}>Desain</option>
+                    <option value="Fiksi" {% if book.category == 'Fiksi' %}selected{% endif %}>Fiksi</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Kondisi</label>
+                <select name="condition" class="form-control">
+                    <option value="Baru" {% if book.condition == 'Baru' %}selected{% endif %}>Baru</option>
+                    <option value="Bekas" {% if book.condition == 'Bekas' %}selected{% endif %}>Bekas</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group"><label class="form-label">URL Gambar</label><input type="url" name="image" class="form-control" value="{{ book.image }}"></div>
+        <div class="form-group"><label class="form-label">Deskripsi</label><textarea name="description" class="form-control" rows="4" required>{{ book.description }}</textarea></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;"><i class="fas fa-sync-alt"></i> Update Buku</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Manajemen Pesanan - TRIXEL{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <h1 style="margin-bottom: 2rem;">📦 Manajemen Pesanan</h1>
+    {% if orders %}
+    <div class="table-container">
+        <table>
+            <thead><tr><th>ID</th><th>Tanggal</th><th>Pembeli</th><th>Total</th><th>Kurir</th><th>Status</th><th>Resi</th><th>Aksi</th></tr></thead>
+            <tbody>
+                {% for order in orders|reverse %}
+                <tr>
+                    <td>#{{ order.id }}</td><td>{{ order.date }}</td><td>{{ order.buyer_name }}</td>
+                    <td style="font-weight: 600;">{{ "Rp {:,}".format(order.total).replace(',', '.') }}</td>
+                    <td>{{ order.courier }} ({{ order.service }})</td>
+                    <td><span class="badge {% if 'Menunggu' in order.status %}badge-warning{% elif 'Dikemas' in order.status %}badge-info{% elif 'Dikirim' in order.status %}badge-success{% else %}badge-success{% endif %}">{{ order.status }}</span></td>
+                    <td>{{ order.resi or '-' }}</td>
+                    <td>
+                        <form action="{{ url_for('update_order_status', order_id=order.id) }}" method="POST" style="display: flex; gap: 0.5rem;">
+                            <select name="status" class="form-control" style="padding: 0.4rem; font-size: 0.85rem;">
+                                <option value="Menunggu Pembayaran" {% if order.status == 'Menunggu Pembayaran' %}selected{% endif %}>Menunggu</option>
+                                <option value="Dikemas" {% if order.status == 'Dikemas' %}selected{% endif %}>Dikemas</option>
+                                <option value="Dikirim" {% if order.status == 'Dikirim' %}selected{% endif %}>Dikirim</option>
+                                <option value="Selesai" {% if order.status == 'Selesai' %}selected{% endif %}>Selesai</option>
+                            </select>
+                            <input type="text" name="resi" placeholder="No Resi" class="form-control" style="padding: 0.4rem; font-size: 0.85rem; width: 100px;">
+                            <button type="submit" class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><i class="fas fa-box-open" style="font-size: 4rem; color: #cbd5e1; margin-bottom: 1rem;"></i><h3>Belum Ada Pesanan</h3><p>Pesanan akan muncul di sini ketika pembeli checkout.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Pembeli - TRIXEL{% endblock %}
+{% block content %}
+<div class="hero">
+    <h1>Selamat Datang, {{ session.name }}! 👋</h1>
+    <p>Temukan buku kuliah, fiksi & pengetahuan terbaik di TRIXEL</p>
+    <div class="search-box">
+        <form action="{{ url_for('catalog') }}" method="GET">
+            <input type="text" name="q" placeholder="Cari judul, penulis, atau ISBN...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+    </div>
+</div>
+
+<div class="dashboard">
+    <h2 style="margin-bottom: 1.5rem;">📚 Buku Populer Minggu Ini</h2>
+    <div class="books-grid">
+        {% for book in books %}
+        <div class="card card-book hover-lift animate-fade-in"
+     data-delay="{{ loop.index }}">
+            <a href="{{ url_for('book_detail', book_id=book.id) }}">
+                <img src="{{ book.image }}" alt="{{ book.title }}">
+            </a>
+            <h3>{{ book.title }}</h3>
+            <p class="author" style="color: var(--gray); font-size: 0.9rem;">{{ book.author }}</p>
+            <div class="rating">
+                {% for i in range(book.rating|round(0)|int) %}<i class="fas fa-star"></i>{% endfor %}
+                {% for i in range(5 - book.rating|round(0)|int) %}<i class="far fa-star"></i>{% endfor %}
+                <span style="color: var(--gray); font-size: 0.8rem;">({{ book.reviews }})</span>
+            </div>
+            <p class="price">{{ "Rp {:,}".format(book.price).replace(',', '.') }}</p>
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                <form action="{{ url_for('add_to_cart', book_id=book.id) }}" method="POST" style="flex: 1;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.9rem;">
+                        <i class="fas fa-cart-plus"></i> Keranjang
+                    </button>
+                </form>
+                <a href="{{ url_for('add_to_wishlist', book_id=book.id) }}" class="btn btn-outline" style="width: auto; padding: 0.75rem 1rem;">
+                    <i class="far fa-heart"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
